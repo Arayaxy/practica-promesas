@@ -5,25 +5,25 @@ const btn = document.querySelector('#btn')
 // eventos
 
 // Cuando el usuario haga clic en el botón:
-btn.addEventListener("click", () => {
+btn.addEventListener("click", async () => {
     //     Mostrar mensaje "Cargando..."
     resultContainer.textContent = "Cargando..."
 
-    obtenerUsuario()
-        .then((usuario) => {
-            resultContainer.innerHTML = "";
+  try {
+        const usuario = await obtenerUsuario()
+        resultContainer.innerHTML = "";
 
-            const pNombre = document.createElement("p");
-            pNombre.innerHTML = `${usuario.nombre}`;
+        const pNombre = document.createElement("p");
+        pNombre.innerHTML = `${usuario.nombre}`;
 
-            const pCorreo = document.createElement("p");
-            pCorreo.innerHTML = `${usuario.correo}`
-            
-            resultContainer.append(pNombre);
-            resultContainer.append(pCorreo)
-        }).catch((err) => {
-            resultContainer.textContent = err;
-        });
+        const pCorreo = document.createElement("p");
+        pCorreo.innerHTML = `${usuario.correo}`
+
+        resultContainer.append(pNombre);
+        resultContainer.append(pCorreo)
+    } catch (err) {
+        resultContainer.textContent = err;
+    }
 })
 // FUNCIÓN obtenerUsuario()
 
